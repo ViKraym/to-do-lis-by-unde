@@ -1,24 +1,60 @@
-import logo from './logo.svg';
+import React, { useEffect } from 'react';
+import {useState} from 'react';
 import './App.css';
+import Header from './components/Header/Header';
+import Main from './components/Main/Main';
+
 
 function App() {
+
+    // Генерация ID
+    const usedIds = [];
+    function generateID() {
+        let id;
+          do {
+              id = Math.floor(Math.random() * 1000) + 1;
+          } while (usedIds.includes(id));
+        usedIds.push(id);
+        return id;
+    }
+
+    // получаем задачи из localStorage
+    const [tasks, setTasks] = useState(() => {
+      const savedTasks = localStorage.getItem('tasks');
+      return savedTasks ? JSON.parse(savedTasks) : [];
+    });
+
+    // Сохраняем задачи в localStorage
+    useEffect (() => {
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+    }, [tasks]);
+
+    const addNewTask = (newTask) => {
+        setTasks([...tasks, {...newTask, id: generateID() }]);
+    };
+
+    const deleteTask = (id) => {
+      setTasks(tasks.filter(task => task.id !== id));
+    };
+
+    const swapStatusTask = (id, newStatus) => {
+      setTasks(tasks.map (task => task.id === id 
+        ? {...task, status: newStatus} 
+        : task));
+    } 
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+  <>
+    <Header 
+        addNewTask={addNewTask}
+    />
+    <Main 
+      tasks={tasks}
+      deleteTask={deleteTask}
+      swapStatusTask={swapStatusTask}
+    />
+    
+  </>
   );
 }
 

@@ -1,0 +1,53 @@
+.main-content-container {
+  display: flex;
+  background-color: var(--color-app-bg);
+  flex-grow: 1;
+  overflow-y: auto;
+  min-height: calc(100vh - var(--header-height) - 32px);
+  padding: 0 var(--space-5); /* универсальные отступы */
+  box-sizing: border-box;
+}
+
+.canban-tasks-container {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-6);
+  width: 100%;
+  padding: var(--space-5) 0;
+  box-sizing: border-box;
+  min-height: 0; /* важно для flex-контейнеров */
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 300px;
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-sizing: border-box;
+  height: 100%;
+
+  /* фон и тень */
+  background-color: var(--surface-column);
+  box-shadow: var(--shadow-sm);
+
+  align-items: stretch;
+  color: var(--color-text);
+}
+
+/* стеклянный вариант */
+.tasks.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--color-text);
+}
+
+/* Индивидуальные цвета колонок через акценты */
+.tasks.plan    { background-color: var(--column-plan-bg); }
+.tasks.waiting { background-color: var(--column-waiting-bg); }
+.tasks.working { background-color: var(--column-working-bg); }
+.tasks.end     { background-color: var(--column-end-bg); }

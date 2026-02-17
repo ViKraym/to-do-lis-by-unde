@@ -1,0 +1,154 @@
+/* Заголовки внутри колонок */
+.tasks > h3 {
+  margin: 0 0 var(--space-4) 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Заголовок колонок */
+.tasks-title {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-text);
+  text-align: center;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.3s ease;
+}
+
+/* Карточка задачи */
+.task {
+  background-color: var(--surface-card);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--color-border);
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--color-text);
+}
+
+.task:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--color-gray-300);
+}
+
+.task-title {
+  margin: var(--space-5) 0 var(--space-4) 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+.task-description {
+  margin: 0;
+  font-size: var(--font-size-md);
+  color: var(--color-gray-700);
+  line-height: 1.5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Акцентные бордеры для колонок */
+.tasks.plan .task { border-left: 4px solid var(--accent-plan); }
+.tasks.waiting .task { border-left: 4px solid var(--accent-waiting); }
+.tasks.working .task { border-left: 4px solid var(--accent-working); }
+.tasks.end .task { border-left: 4px solid var(--accent-end); opacity: 0.95; }
+
+/* Контейнер колонок */
+.canban-tasks-container {
+  display: flex;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  flex-wrap: wrap;
+}
+
+/* Колонка */
+.tasks {
+  flex: 1;
+  min-width: 280px;
+  background-color: var(--surface-column);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-sizing: border-box;
+}
+
+/* Заголовок карточки */
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+/* Приоритет */
+.priority {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  padding: var(--space-3);
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+
+.priority.high {
+  background-color: rgba(237, 67, 55, 0.1);
+  color: #d32f2f;
+  border-color: #d32f2f;
+}
+
+.priority.normal {
+  background-color: rgba(33, 150, 243, 0.1);
+  color: #1976d2;
+  border-color: #1976d2;
+}
+
+/* Нижняя панель карточки */
+.bottom-panel-art {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+}
+
+.task-status {
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-gray-100);
+  font-size: var(--font-size-sm);
+}
+
+.task-deadline {
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+/* Кнопка удаления */
+.task-delete {
+  margin-top: var(--space-4);
+  background: var(--color-danger);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  transition: background 0.2s ease;
+  width: 100%;
+}
+
+.task-delete:hover {
+  background: var(--color-danger-hover);
+}
